@@ -18,6 +18,8 @@
     "zustand": "latest"
   },
   "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "jsdom": "^31.3.0",
     "vitest": "latest"
   }
 }

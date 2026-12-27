@@ -59,6 +59,20 @@ python -m app.seed
 Migrations are stored in `backend/migrations`. Do not commit the local `.env`
 file or real database credentials.
 
+## Authentication
+
+The authentication flow uses the existing `users` table and Argon2 password
+hashes. Registration at `/register` creates an account but does not sign it in;
+sign in at `/login`, then continue to the protected `/app` page. The
+`POST /auth/login` endpoint sets an HttpOnly, SameSite=Lax cookie;
+`POST /auth/logout` clears it. `GET /auth/me` requires a valid cookie.
+
+The frontend sends cookies through the centralized API service. Keep
+`FRONTEND_ORIGIN` set to the exact frontend origin and configure
+`SESSION_SECRET` in `backend/.env`. For production, set `APP_ENV=production`
+and use a strong private session secret; the auth cookie is then Secure. Never
+commit the local `.env` file or a real session secret.
+
 ## Health check
 
 With the backend running, `GET http://localhost:8000/health` returns HTTP 200
