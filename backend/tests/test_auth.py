@@ -1,38 +1,13 @@
 from secrets import token_urlsafe
 from uuid import uuid4
 
-import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
-from sqlalchemy.pool import StaticPool
 
-from app.database import Base, get_db
 from app.main import app
 from app.models import User
 from app.security import verify_password
-
-
-@pytest.fixture
-def auth_client():
-    engine = create_engine(
-        "sqlite://",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
-    )
-    Base.metadata.create_all(engine)
-
-    def override_get_db():
-        with Session(engine) as session:
-            yield session
-
-    app.dependency_overrides[get_db] = override_get_db
-    try:
-        with TestClient(app) as client:
-            yield client, engine
-    finally:
-        app.dependency_overrides.pop(get_db, None)
-        engine.dispose()
 
 
 def create_account(client):
