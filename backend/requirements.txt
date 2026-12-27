@@ -2,5 +2,6 @@ fastapi
 alembic
 pydantic
 psycopg[binary]
+python-dotenv
 sqlalchemy
 uvicorn[standard]
