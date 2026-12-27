@@ -16,17 +16,24 @@ describe("healthCheck", () => {
     );
 
     await expect(healthCheck()).resolves.toEqual({ status: "ok" });
-    expect(fetch).toHaveBeenCalledWith("http://localhost:8000/health");
+    expect(fetch).toHaveBeenCalledWith("http://localhost:8000/health", {
+      method: "GET",
+      credentials: "include",
+    });
   });
 
   it("reports unsuccessful HTTP responses", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue({ ok: false, status: 503 }),
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 503,
+        headers: { get: () => "text/plain" },
+      }),
     );
 
     await expect(healthCheck()).rejects.toThrow(
-      "Health check failed with status 503",
+      "Request failed with status 503",
     );
   });
 });

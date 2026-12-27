@@ -1,11 +1,21 @@
-import { useAppStore } from "./store";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import LoginPage from "./pages/LoginPage";
+import ProtectedHome from "./pages/ProtectedHome";
+import ProtectedRoute from "./pages/ProtectedRoute";
+import RegisterPage from "./pages/RegisterPage";
 
 export default function App() {
-  const appName = useAppStore((state) => state.appName);
-
   return (
-    <main>
-      <h1>{appName}</h1>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/app" replace />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/app" element={<ProtectedHome />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
