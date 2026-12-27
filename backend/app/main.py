@@ -2,15 +2,33 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.sessions import SessionMiddleware
+
+from app.auth import router as auth_router
+
+app_environment = os.getenv("APP_ENV", "development").lower()
+session_secret = os.getenv("SESSION_SECRET")
+if not session_secret:
+    if app_environment == "production":
+        raise RuntimeError("SESSION_SECRET must be configured in production.")
+    session_secret = "local-development-secret-not-for-production"
 
 app = FastAPI(title="IronLog API")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=session_secret,
+    same_site="lax",
+    https_only=app_environment == "production",
+)
+app.include_router(auth_router)
 
 
 @app.get("/health")

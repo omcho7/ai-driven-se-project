@@ -15,3 +15,49 @@ main {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+
+.auth-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(100%, 26rem);
+  padding: 1.5rem;
+  border: 1px solid #d7dce2;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.auth-card form,
+.auth-card label {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.auth-card form {
+  gap: 1rem;
+}
+
+.auth-card input,
+.auth-card button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+}
+
+.auth-card button {
+  border: 0;
+  border-radius: 0.4rem;
+  color: #fff;
+  background: #263b50;
+  cursor: pointer;
+}
+
+.auth-card button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
