@@ -4,6 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
+from app.auth import router as auth_router
+
 app_environment = os.getenv("APP_ENV", "development").lower()
 session_secret = os.getenv("SESSION_SECRET")
 if not session_secret:
@@ -26,6 +28,7 @@ app.add_middleware(
     same_site="lax",
     https_only=app_environment == "production",
 )
+app.include_router(auth_router)
 
 
 @app.get("/health")
