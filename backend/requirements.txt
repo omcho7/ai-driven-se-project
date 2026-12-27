@@ -1,4 +1,6 @@
 fastapi
+alembic
 pydantic
+psycopg[binary]
 sqlalchemy
 uvicorn[standard]
