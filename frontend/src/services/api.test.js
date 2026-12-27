@@ -5,6 +5,11 @@ import {
   login,
   logout,
   register,
+  createTrainingBlock,
+  deleteTrainingBlock,
+  getTrainingBlock,
+  listTrainingBlocks,
+  updateTrainingBlock,
 } from "./api";
 
 afterEach(() => {
@@ -85,5 +90,60 @@ describe("healthCheck", () => {
       expect(options.credentials).toBe("include");
     }
     expect(fetchMock.mock.calls[0][1].body).toBe(JSON.stringify(credentials));
+  });
+});
+
+describe("training block API", () => {
+  it("centralizes authenticated CRUD requests", async () => {
+    const block = {
+      id: 12,
+      name: "Base strength",
+      start_date: "2026-01-05",
+      end_date: "2026-03-30",
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: vi.fn().mockResolvedValue([block]),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: vi.fn().mockResolvedValue(block),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 201,
+        json: vi.fn().mockResolvedValue(block),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: vi.fn().mockResolvedValue(block),
+      })
+      .mockResolvedValueOnce({ ok: true, status: 204 });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(listTrainingBlocks()).resolves.toEqual([block]);
+    await expect(getTrainingBlock(12)).resolves.toEqual(block);
+    await expect(createTrainingBlock(block)).resolves.toEqual(block);
+    await expect(updateTrainingBlock(12, block)).resolves.toEqual(block);
+    await expect(deleteTrainingBlock(12)).resolves.toBeNull();
+
+    expect(fetchMock.mock.calls.map(([url, options]) => [url, options.method]))
+      .toEqual([
+        ["http://localhost:8000/training-blocks", "GET"],
+        ["http://localhost:8000/training-blocks/12", "GET"],
+        ["http://localhost:8000/training-blocks", "POST"],
+        ["http://localhost:8000/training-blocks/12", "PUT"],
+        ["http://localhost:8000/training-blocks/12", "DELETE"],
+      ]);
+    for (const [, options] of fetchMock.mock.calls) {
+      expect(options.credentials).toBe("include");
+    }
+    expect(fetchMock.mock.calls[2][1].body).toBe(JSON.stringify(block));
+    expect(fetchMock.mock.calls[3][1].body).toBe(JSON.stringify(block));
   });
 });

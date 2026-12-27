@@ -51,3 +51,29 @@ export function logout() {
 export function getCurrentUser() {
   return request("/auth/me");
 }
+
+export function listTrainingBlocks() {
+  return request("/training-blocks");
+}
+
+export function getTrainingBlock(id) {
+  return request(`/training-blocks/${id}`);
+}
+
+export function createTrainingBlock(trainingBlock) {
+  return request("/training-blocks", {
+    method: "POST",
+    body: trainingBlock,
+  });
+}
+
+export function updateTrainingBlock(id, trainingBlock) {
+  return request(`/training-blocks/${id}`, {
+    method: "PUT",
+    body: trainingBlock,
+  });
+}
+
+export function deleteTrainingBlock(id) {
+  return request(`/training-blocks/${id}`, { method: "DELETE" });
+}

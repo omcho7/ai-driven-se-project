@@ -21,6 +21,11 @@ const api = vi.hoisted(() => {
     login: vi.fn(),
     logout: vi.fn(),
     register: vi.fn(),
+    createTrainingBlock: vi.fn(),
+    deleteTrainingBlock: vi.fn(),
+    getTrainingBlock: vi.fn(),
+    listTrainingBlocks: vi.fn(),
+    updateTrainingBlock: vi.fn(),
   };
 });
 
@@ -51,7 +56,7 @@ describe("authentication pages", () => {
     api.getCurrentUser.mockRejectedValue(
       new api.ApiError(401, "Authentication required."),
     );
-    window.history.replaceState({}, "", "/app");
+    window.history.replaceState({}, "", "/app/training-blocks");
     render(<App />);
 
     expect(
