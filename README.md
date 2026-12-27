@@ -50,4 +50,20 @@ with `{"status":"ok"}`. Verify it with:
 curl -i http://localhost:8000/health
 ```
 
+## Tests
+
+From `backend`, install development dependencies and run the backend unit tests:
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+From `frontend`, run frontend tests and verify the production build:
+
+```sh
+npm test
+npm run build
+```
+
 Do not commit `.env` files or put secrets in sample environment files.
