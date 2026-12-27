@@ -73,6 +73,42 @@ The frontend sends cookies through the centralized API service. Keep
 and use a strong private session secret; the auth cookie is then Secure. Never
 commit the local `.env` file or a real session secret.
 
+## Training blocks
+
+After signing in, open **Manage training blocks** on `/app` or visit
+`/app/training-blocks`. The page supports listing, creating, viewing, editing,
+and deleting your training blocks. Each block has a name and optional start and
+end dates. The API uses the existing `training_blocks` table and derives data
+ownership from the authenticated HttpOnly cookie.
+
+The API routes are `POST` and `GET /training-blocks`, plus
+`GET`, `PUT`, and `DELETE /training-blocks/{id}`. Create returns HTTP 201; read
+and update return HTTP 200; delete returns HTTP 204. Requests without
+authentication return HTTP 401, and missing or non-owned block IDs return
+HTTP 404.
+
+In PowerShell, use a cookie jar outside the repository for a local check.
+Replace the login placeholders with an account you registered locally:
+
+```powershell
+$testId = [guid]::NewGuid().ToString("N")
+$cookieJar = Join-Path $env:TEMP "ironlog-session-$testId.txt"
+$bodyFile = Join-Path $env:TEMP "ironlog-login-$testId.json"
+$credentials = '{"email":"YOUR_REGISTERED_EMAIL","password":"YOUR_PASSWORD"}'
+try {
+    Set-Content -Path $bodyFile -Value $credentials -NoNewline -Encoding ASCII
+    curl.exe -i -c $cookieJar -b $cookieJar -H "Content-Type: application/json" --data-binary "@$bodyFile" http://localhost:8000/auth/login
+    curl.exe -i http://localhost:8000/training-blocks
+    curl.exe -i -b $cookieJar http://localhost:8000/training-blocks
+} finally {
+    Remove-Item $cookieJar, $bodyFile -ErrorAction SilentlyContinue
+}
+```
+
+The unauthenticated request should return HTTP 401; the authenticated list
+should return HTTP 200. Keep cookie jars and real credentials out of the
+repository.
+
 ## Health check
 
 With the backend running, `GET http://localhost:8000/health` returns HTTP 200
