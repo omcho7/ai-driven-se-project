@@ -61,3 +61,102 @@ main {
   cursor: wait;
   opacity: 0.7;
 }
+
+.training-blocks-page {
+  max-width: 56rem;
+  padding: 1.25rem 1rem;
+}
+
+.training-blocks-header,
+.training-block-card,
+.training-block-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.training-blocks-header,
+.training-block-card {
+  justify-content: space-between;
+}
+
+.training-blocks-header {
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.training-blocks-header h1,
+.training-blocks-header p,
+.training-block-card h3,
+.training-block-card p {
+  margin: 0.25rem 0;
+}
+
+.training-block-panel {
+  margin: 1rem 0;
+  padding: 1.25rem;
+  border: 1px solid #d7dce2;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.training-block-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.training-block-card {
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5e9ed;
+}
+
+.training-block-card:last-child {
+  border-bottom: 0;
+}
+
+.training-block-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.training-block-form label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.training-block-form input,
+.training-block-actions button,
+.training-block-panel > button {
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+}
+
+.training-block-actions {
+  flex-wrap: wrap;
+}
+
+.training-block-actions button,
+.training-block-panel > button {
+  border: 0;
+  border-radius: 0.4rem;
+  color: #fff;
+  background: #263b50;
+  cursor: pointer;
+}
+
+.training-block-actions .danger-button {
+  background: #9b2c2c;
+}
+
+@media (max-width: 34rem) {
+  .training-block-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

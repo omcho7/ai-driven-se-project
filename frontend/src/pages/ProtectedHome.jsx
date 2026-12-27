@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { logout } from "../services/api";
 import { useAuthStore } from "../store";
+import { useTrainingBlocksStore } from "../trainingBlocksStore";
 
 export default function ProtectedHome() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const user = useAuthStore((state) => state.user);
   const setUnauthenticated = useAuthStore((state) => state.setUnauthenticated);
+  const clearBlocks = useTrainingBlocksStore((state) => state.clearBlocks);
   const navigate = useNavigate();
 
   async function handleLogout() {
@@ -16,6 +18,7 @@ export default function ProtectedHome() {
     try {
       await logout();
       setUnauthenticated();
+      clearBlocks();
       navigate("/login", { replace: true });
     } catch (requestError) {
       setError(requestError.message);
@@ -29,6 +32,9 @@ export default function ProtectedHome() {
       <section className="auth-card">
         <h1>IronLog</h1>
         <p>Signed in as {user?.email}</p>
+        <p>
+          <Link to="/app/training-blocks">Manage training blocks</Link>
+        </p>
         {error && <p role="alert">{error}</p>}
         <button disabled={loading} onClick={handleLogout} type="button">
           {loading ? "Signing out..." : "Sign out"}
