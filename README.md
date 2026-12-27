@@ -41,6 +41,24 @@ Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
 Frontend API requests use `VITE_API_URL` from `frontend/.env`; the backend
 allows the origin configured by `FRONTEND_ORIGIN` in `backend/.env`.
 
+## PostgreSQL database
+
+Create an empty PostgreSQL database named `ironlog` using your local
+PostgreSQL tools. From `backend`, copy `.env.example` to `.env` and replace
+`YOUR_DB_USER` and `YOUR_DB_PASSWORD` in `DATABASE_URL` with your local
+PostgreSQL credentials. The application reads `DATABASE_URL` from the process
+environment or the local `.env` file.
+
+Run the initial schema migration and seed the six canonical workout tags:
+
+```sh
+python -m alembic upgrade head
+python -m app.seed
+```
+
+Migrations are stored in `backend/migrations`. Do not commit the local `.env`
+file or real database credentials.
+
 ## Health check
 
 With the backend running, `GET http://localhost:8000/health` returns HTTP 200
