@@ -1,7 +1,9 @@
 fastapi
 alembic
+itsdangerous
 pydantic
 psycopg[binary]
 python-dotenv
+pwdlib[argon2]
 sqlalchemy
 uvicorn[standard]
