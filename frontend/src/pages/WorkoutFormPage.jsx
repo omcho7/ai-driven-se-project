@@ -56,6 +56,7 @@ export default function WorkoutFormPage() {
         setTrainingBlock(loadedBlock);
         if (workout) {
           upsertWorkout(workout);
+          setLoaded();
           setForm({
             performed_at: toLocalDateTime(workout.performed_at),
             notes: workout.notes ?? "",
