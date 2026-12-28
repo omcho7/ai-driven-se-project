@@ -173,6 +173,11 @@ export default function TrainingBlocksPage() {
                   </p>
                 </div>
                 <div className="training-block-actions">
+                  <Link
+                    to={`/app/training-blocks/${block.id}/workouts`}
+                  >
+                    Workouts
+                  </Link>
                   <button
                     onClick={() => handleView(block)}
                     type="button"
