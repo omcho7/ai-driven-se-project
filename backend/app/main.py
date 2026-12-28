@@ -8,6 +8,7 @@ from app.auth import router as auth_router
 from app.exercises import router as exercises_router
 from app.training_blocks import router as training_blocks_router
 from app.workouts import router as workouts_router
+from app.workout_tags import router as workout_tags_router
 from app.workout_sets import router as workout_sets_router
 
 app_environment = os.getenv("APP_ENV", "development").lower()
@@ -37,6 +38,7 @@ app.include_router(training_blocks_router)
 app.include_router(workouts_router)
 app.include_router(exercises_router)
 app.include_router(workout_sets_router)
+app.include_router(workout_tags_router)
 
 
 @app.get("/health")
