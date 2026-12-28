@@ -154,9 +154,195 @@ main {
   background: #9b2c2c;
 }
 
+.training-block-actions a,
+.workout-actions a,
+.workout-actions button,
+.workout-primary-link,
+.inline-exercise-form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: #fff;
+  background: #263b50;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.training-block-actions a,
+.workout-actions a {
+  color: #263b50;
+  background: #e9eef3;
+}
+
+.workouts-page {
+  max-width: 60rem;
+  padding: 1.25rem 1rem;
+}
+
+.workouts-header,
+.workout-card,
+.workout-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.workouts-header,
+.workout-card {
+  justify-content: space-between;
+}
+
+.workouts-header {
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.workouts-header h1,
+.workouts-header p,
+.workout-card h3,
+.workout-card p {
+  margin: 0.25rem 0;
+}
+
+.workout-panel {
+  margin: 1rem 0;
+  padding: 1.25rem;
+  border: 1px solid #d7dce2;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.workout-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workout-card {
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5e9ed;
+}
+
+.workout-card:last-child {
+  border-bottom: 0;
+}
+
+.workout-actions {
+  flex-wrap: wrap;
+}
+
+.workout-actions button:disabled,
+.workout-primary-link:disabled,
+.inline-exercise-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.workout-actions .danger-button,
+.workout-card .danger-button {
+  background: #9b2c2c;
+}
+
+.workout-form,
+.workout-form label,
+.set-form,
+.set-form label,
+.inline-exercise-form,
+.inline-exercise-form label {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.workout-form,
+.set-form {
+  gap: 1rem;
+}
+
+.workout-form input,
+.workout-form textarea,
+.set-form input,
+.set-form select,
+.inline-exercise-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #aeb8c2;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+.workout-form textarea {
+  resize: vertical;
+}
+
+.inline-exercise-form {
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.inline-exercise-form button {
+  background: #263b50;
+}
+
+.workout-tag-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.workout-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}
+
+.workout-tag input {
+  min-width: 1.15rem;
+  min-height: 1.15rem;
+}
+
+.workout-tag-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.workout-tag-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 @media (max-width: 34rem) {
   .training-block-card {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .workout-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workout-actions {
+    width: 100%;
+  }
+
+  .workout-actions a,
+  .workout-actions button {
+    flex: 1 1 auto;
+  }
+
+  .inline-exercise-form {
+    align-items: stretch;
   }
 }

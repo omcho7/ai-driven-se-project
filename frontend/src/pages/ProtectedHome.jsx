@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { logout } from "../services/api";
 import { useAuthStore } from "../store";
 import { useTrainingBlocksStore } from "../trainingBlocksStore";
+import { useWorkoutsStore } from "../workoutsStore";
 
 export default function ProtectedHome() {
   const [error, setError] = useState("");
@@ -10,6 +11,7 @@ export default function ProtectedHome() {
   const user = useAuthStore((state) => state.user);
   const setUnauthenticated = useAuthStore((state) => state.setUnauthenticated);
   const clearBlocks = useTrainingBlocksStore((state) => state.clearBlocks);
+  const clearWorkouts = useWorkoutsStore((state) => state.clearWorkouts);
   const navigate = useNavigate();
 
   async function handleLogout() {
@@ -19,6 +21,7 @@ export default function ProtectedHome() {
       await logout();
       setUnauthenticated();
       clearBlocks();
+      clearWorkouts();
       navigate("/login", { replace: true });
     } catch (requestError) {
       setError(requestError.message);

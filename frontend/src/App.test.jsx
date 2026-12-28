@@ -26,6 +26,18 @@ const api = vi.hoisted(() => {
     getTrainingBlock: vi.fn(),
     listTrainingBlocks: vi.fn(),
     updateTrainingBlock: vi.fn(),
+    createExercise: vi.fn(),
+    createWorkout: vi.fn(),
+    createWorkoutSet: vi.fn(),
+    deleteWorkout: vi.fn(),
+    deleteWorkoutSet: vi.fn(),
+    getWorkout: vi.fn(),
+    listExercises: vi.fn(),
+    listTags: vi.fn(),
+    listWorkouts: vi.fn(),
+    replaceWorkoutTags: vi.fn(),
+    updateWorkout: vi.fn(),
+    updateWorkoutSet: vi.fn(),
   };
 });
 
