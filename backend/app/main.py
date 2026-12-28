@@ -5,8 +5,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.auth import router as auth_router
+from app.exercises import router as exercises_router
 from app.training_blocks import router as training_blocks_router
 from app.workouts import router as workouts_router
+from app.workout_sets import router as workout_sets_router
 
 app_environment = os.getenv("APP_ENV", "development").lower()
 session_secret = os.getenv("SESSION_SECRET")
@@ -33,6 +35,8 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(training_blocks_router)
 app.include_router(workouts_router)
+app.include_router(exercises_router)
+app.include_router(workout_sets_router)
 
 
 @app.get("/health")
